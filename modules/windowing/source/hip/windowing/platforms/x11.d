@@ -102,6 +102,7 @@ nothrow @nogc bool initializeOpenGL(int majorVersion, int minorVersion, void* Wi
     windowAttribs.colormap = XCreateColormap(
         x11win.display, RootWindow(x11win.display, x11win.screenId), x11win.visual.visual, AllocNone
     );
+    x11win.colormap = windowAttribs.colormap;
 
     windowAttribs.event_mask = PointerMotionMask |
                              ButtonPressMask |
@@ -335,7 +336,7 @@ void poll()
     }
 }
 
-float getDevicePixelRatio(void* WindowHandle)
+float getDevicePixelRatio(void* WindowHandle) @nogc
 {
     return 1;
 }
@@ -365,11 +366,35 @@ alias setFullscreen = hip.windowing.platforms.null_.setFullscreen;
 
 bool destroy_GL_Context() @nogc
 {
-    XDestroyWindow(x11win.display, x11win.window);
+    // XCloseDisplay invalidates the Display*. Everything that uses it
+    // (GLX, colormap and visual frees) must happen before closing it.
+    if(x11win.display is null)
+        return true;
+
+    if(x11win.glContext !is null)
+    {
+        glXMakeCurrent(x11win.display, None, null);
+        glXDestroyContext(x11win.display, x11win.glContext);
+        x11win.glContext = null;
+    }
+    if(x11win.window != 0)
+    {
+        XDestroyWindow(x11win.display, x11win.window);
+        x11win.window = 0;
+    }
+    if(x11win.colormap != 0)
+    {
+        XFreeColormap(x11win.display, x11win.colormap);
+        x11win.colormap = 0;
+    }
+    if(x11win.visual !is null)
+    {
+        XFree(x11win.visual);
+        x11win.visual = null;
+    }
+
     XCloseDisplay(x11win.display);
-    XFree(x11win.visual);
-    XFreeColormap(x11win.display, x11win.colormap);
-    glXDestroyContext(x11win.display, x11win.glContext);
+    x11win.display = null;
     return true;
 }
 

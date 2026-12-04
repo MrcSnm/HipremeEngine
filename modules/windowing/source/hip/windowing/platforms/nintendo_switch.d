@@ -113,7 +113,7 @@ void poll()
     oldTouch = state;
 
 }
-float getDevicePixelRatio(void*){return 1;}
+float getDevicePixelRatio(void*) @nogc {return 1;}
 
 int[2] getWindowSize(void* WindowHandle, ref string[] errors)
 {

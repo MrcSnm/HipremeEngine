@@ -382,8 +382,8 @@ version(WindowsNative)
         return 1;
     }
 
-    extern(Windows) UINT GetDpiForWindow(HWND);
-    float getDevicePixelRatio(HWND hwnd)
+    extern(Windows) UINT GetDpiForWindow(HWND) @nogc;
+    float getDevicePixelRatio(HWND hwnd) @nogc
     {
         UINT dpi = GetDpiForWindow(hwnd);
         return cast(float)dpi / 96.0f;

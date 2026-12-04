@@ -54,42 +54,40 @@ interface IHipAudioDecoder
             return false;
         }
 
+        // Channel conversion used to be nested inside the resample branch, so
+        // a clip that only differed in channel count (e.g. 22 kHz mono into a
+        // stereo OpenAL config) reached the backend with a mismatched layout.
+        void finish(in ubyte[] currentData)
+        {
+            if(hint.needsChannelConversion && getClipChannels != hint.outputChannels)
+            {
+                if(!channelConversion(currentData, getClipChannels, cast(ubyte)hint.outputChannels))
+                {
+                    onFailure();
+                    return;
+                }
+            }
+            onSuccess(getClipData);
+        }
+
         if(hint.needsDecode)
         {
             decode(data, encoding, type, (in ubyte[] decodedData)
             {
                 if(hint.needsResample && getSamplerate != hint.outputSamplerate)
-                {
-                    resample(decodedData, type, hint.outputSamplerate, hint.outputChannels, (in ubyte[] resampledData)
-                    {
-                        if(hint.needsChannelConversion && getClipChannels != hint.outputChannels &&
-                        !channelConversion(resampledData, getClipChannels, cast(ubyte)hint.outputChannels))
-                        {
-                            onFailure(); 
-                            return;
-                        }
-                        onSuccess(getClipData);
-                    }, onFailure);
-                }
+                    resample(decodedData, type, hint.outputSamplerate, hint.outputChannels,
+                        (in ubyte[] resampledData){ finish(resampledData); }, onFailure);
                 else
-                    onSuccess(decodedData);
+                    finish(decodedData);
             }, onFailure);
         }
         else if(hint.needsResample && getSamplerate != hint.outputSamplerate)
         {
-            resample(getClipData, type, hint.outputSamplerate, hint.outputChannels, (in ubyte[] resampledData)
-            {
-                if(hint.needsChannelConversion && getClipChannels != hint.outputChannels &&
-                !channelConversion(resampledData, getClipChannels, cast(ubyte)hint.outputChannels))
-                    onFailure(); 
-                onSuccess(getClipData);
-            }, onFailure);
+            resample(getClipData, type, hint.outputSamplerate, hint.outputChannels,
+                (in ubyte[] resampledData){ finish(resampledData); }, onFailure);
         }
-        else if(hint.needsChannelConversion && getClipChannels != hint.outputChannels)
-        {
-            channelConversion(getClipData, getClipChannels, cast(ubyte)hint.outputChannels);
-            onSuccess(getClipData);
-        }
+        else
+            finish(getClipData);
 
         return true;
     }

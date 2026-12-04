@@ -130,6 +130,10 @@ static if(HipConcurrency)
         void dispose()
         {
             finish();
+            // The worker may still be waking up from semaphore.wait; joining
+            // before destroying the semaphore/mutex avoids a shutdown hang.
+            if(isRunning)
+                join();
             destroy(semaphore);
             destroy(mutex);
         }

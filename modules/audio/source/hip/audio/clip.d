@@ -248,6 +248,14 @@ public abstract class HipAudioClip : HipAsset, IHipAudioClip
     override void onFinishLoading(){}
     override bool isReady() const { return true; }
 
+    /// Releases the decoded buffers. Required by IHipAudioClip for backends
+    /// that do not override it; before this, calling it through the interface
+    /// during shutdown crashed.
+    public void unload()
+    {
+        onDispose();
+    }
+
     override void onDispose()
     {
         decoder.dispose();
