@@ -143,8 +143,8 @@ class HipTextureRegion : HipAsset, IHipTextureRegion
 
         Array2D!IHipTextureRegion ret = Array2D!IHipTextureRegion(lengthH, lengthW);
 
-        for(int i = 0, fh = 0; fh < height; i++, fh+= frameHeight+offsetXPerFrame)
-            for(int j = 0, fw = 0; fw < width; j++, fw+= frameWidth+offsetYPerFrame)
+        for(int i = 0, fh = 0; fh < height; i++, fh+= frameHeight+offsetYPerFrame)
+            for(int j = 0, fw = 0; fw < width; j++, fw+= frameWidth+offsetXPerFrame)
                 ret[i,j] = new HipTextureRegion(t, offsetX+fw , offsetY+fh, offsetX+fw+frameWidth, offsetY+fh+frameHeight);
 
         return ret;
@@ -172,8 +172,8 @@ class HipTextureRegion : HipAsset, IHipTextureRegion
         this.v1 = v1;
         this.v2 = v2;
         //Check for round
-        float regWidth =  (u2) * texture.getWidth;
-        float regHeight = (v2) * texture.getHeight;
+        float regWidth =  (u2 - u1) * texture.getWidth;
+        float regHeight = (v2 - v1) * texture.getHeight;
         regionWidth =  cast(uint)(regWidth + 0.5) > cast(uint)regWidth ? cast(uint)(regWidth+0.5) : cast(uint)regWidth;
         regionHeight = cast(uint)(regHeight + 0.5) > cast(uint)regHeight ? cast(uint)(regHeight+0.5) : cast(uint)regHeight;
 

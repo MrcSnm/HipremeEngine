@@ -223,7 +223,7 @@ struct HipFontChar
             depth,
             tex,
             [normalizedX, normalizedY],
-            [normalizedWidth, normalizedHeight]
+            [cast(ushort)(normalizedX + normalizedWidth), cast(ushort)(normalizedY + normalizedHeight)]
         );
     }
 }

@@ -96,7 +96,7 @@ private {
                 
                 float4 position = float4(actualPos.x, actualPos.y, z, 1.0f);
                 output.vPosition = mul(position, uMVP);
-                output.inTexST = pos * uvMax + uvMin;
+                output.inTexST = lerp(uvMin, uvMax, pos);
                 output.inColor = col;
                 output.inTexID = texID;
                 return output;

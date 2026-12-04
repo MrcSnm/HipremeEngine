@@ -93,7 +93,7 @@ private {
             {
 
                 #ifdef INSTANCED
-                    inTexST = vPosition * vUVMax + vUVMin; //Currently only default is supported
+                    inTexST = mix(vUVMin, vUVMax, vPosition);
                     float s = sin(vRotation);
                     float c = cos(vRotation);
                     vec2 actualPos = vec2(

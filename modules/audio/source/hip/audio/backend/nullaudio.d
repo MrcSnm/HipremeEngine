@@ -17,9 +17,9 @@ import hip.audio.clip;
 
 public class HipNullAudioClip : HipAudioClip
 {
-    this(IHipAudioDecoder decoder, HipAudioClipHint hint){super(null, hint);}
+    this(IHipAudioDecoder decoder, HipAudioClipHint hint){super(new HipNullAudioDecoder(), hint);}
     public override bool loadFromMemory(in ubyte[] data, HipAudioEncoding encoding, HipAudioType type,
-    void delegate(in ubyte[]) onSuccess, void delegate() onFailure){return false;}
+    void delegate(in ubyte[]) onSuccess, void delegate() onFailure){onSuccess(data); return true;}
 
     public override void unload(){}
     public override void onUpdateStream(void[] data, uint decodedSize){}

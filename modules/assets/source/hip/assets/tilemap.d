@@ -357,7 +357,7 @@ class HipTileset : HipAsset, IHipTileset
             {
                 Tile* tile = &t.tiles[i++];
                 tile.id = cast(ushort)i;
-                tile.region = regions[x, y]; //TODO: May use clone one day if direct assign doesn't fit
+                tile.region = regions[y, x]; //TODO: May use clone one day if direct assign doesn't fit
                 // t.region = (cast(HipTextureRegion)regions[x, y]).clone;
             }
 

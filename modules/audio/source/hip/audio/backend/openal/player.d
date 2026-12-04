@@ -45,6 +45,8 @@ public class HipOpenALAudioPlayer : IHipAudioPlayer
         initializeOpenAL();
         config = cfg;
     }
+    ///False when the OpenAL library/device could not be initialized.
+    public static bool isAvailable(){return device !is null && context !is null;}
     public static bool initializeOpenAL()
     {
         ErrorHandler.startListeningForErrors("HipremeAudio3D initialization");

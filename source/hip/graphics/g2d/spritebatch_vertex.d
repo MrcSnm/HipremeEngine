@@ -226,6 +226,7 @@ final class HipSpriteBatchVertex
 
     void draw(IHipTexture t, ubyte[] vertices, bool isText)
     {
+        if(vertices.length < HipSpriteVertex.sizeof*4) return;
         if(isZeroAlpha(vertices)) return;
         int width, height;
         ushort slot;

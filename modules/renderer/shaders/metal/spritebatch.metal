@@ -55,7 +55,7 @@ vertex FragmentInput vertexMain(
             v.vPosition.x * s + v.vPosition.y * c            
         ) * v.vSize + v.vXY;
         out.position = u.uMVP*float4(actualPos, v.vZ, 1.0);
-        out.inTexST = v.vPosition * v.vUVMax + v.vUVMin;
+        out.inTexST = mix(v.vUVMin, v.vUVMax, v.vPosition);
     #else
         out.position = u.uMVP*float4(float2(v.vPosition), float(v.vZ), 1.0);
         out.inTexST = v.vTexST;

@@ -319,7 +319,7 @@ class GeometryBatch : IHipBatch
         }
         checkVerticesCount(1);
         addVertex(x, y, managedDepth);
-        addIndex(verticesCount);
+        addIndex(cast(index_t)(verticesCount - 1));
         setColor(oldColor);
     }
 

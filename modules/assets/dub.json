@@ -6,7 +6,7 @@
 		"util": {"path": "../util"},
 		"error": {"path": "../error"},
 		"data": {"path": "../data"},
-		"hipengine_api:interfaces": {"path": "../../api/"}
+		"hipengine_api:interfaces": {"path": "../../api"}
 	},
 	"description": "Hipreme Engine shared assets module",
 	"license": "proprietary",

@@ -144,15 +144,14 @@ interface IHipTextureRegion
 
     final ushort[8] getVertices()
     {
-        import hip.util.conv;
         const ushort[2] uvMin = getUvMin;
         const ushort[2] uvMax = getUvMax;
 
         return [
             uvMin[0], uvMin[1],
-            to!(ushort)(uvMin[0] + uvMax[0]), uvMin[1],
-            to!(ushort)(uvMin[0] + uvMax[0]), to!ushort(uvMin[1] + uvMax[1]),
-            uvMin[0], to!ushort(uvMin[1] + uvMax[1])
+            uvMax[0], uvMin[1],
+            uvMax[0], uvMax[1],
+            uvMin[0], uvMax[1]
         ];
     }
 

@@ -317,8 +317,15 @@ class HipAudioImpl : IHipAudioPlayer
                 static if(HasOpenAL)
                 {
                     import hip.audio.backend.openal.player;
+                    import hip.audio.backend.nullaudio;
                     //Please note that OpenAL HRTF(spatial sound) only works with Mono Channel
-                    return new HipOpenALAudioPlayer(AudioConfig.musicConfig);
+                    auto player = new HipOpenALAudioPlayer(AudioConfig.musicConfig);
+                    if(!HipOpenALAudioPlayer.isAvailable())
+                    {
+                        loglnWarn("OpenAL could not be initialized. Using NullAudio");
+                        return new HipNullAudio();
+                    }
+                    return player;
                 }
                 else
                 {
